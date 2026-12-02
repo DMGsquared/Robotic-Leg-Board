@@ -1,7 +1,7 @@
 # What is this?
 This is the journal entries for HackClub Fabricate. 
 
-## Journal entry 1 
+## Journal entry 1 (12/1)
 ### Initial Planning
 I decided to start with power distribution since it is the base on which I'll be designing the rest of the board on. Since I need both 48v and 3.3v, for the actuators and the logic circuit, respectively, I decided to tackle that by finding a buck converter that could intake 48v and drop it to 3.3v. However, while doing the research, I learned about power surges in high voltage systems that could result in quick degradation of my board. To combat this I decided to implement a hot swap chip to limit inrush current. The chip also gave me the ability to have voltage fail safes in place that could quickly stop the circuit through the mosfet. I also found a chip to monitor the current. 
 ### Schematic design
