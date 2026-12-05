@@ -11,3 +11,19 @@ I had a some issues figuring out to properly organize the schematic since it is 
 
 
 <img width="2480" height="1748" alt="image" src="https://github.com/user-attachments/assets/f5ff2079-f524-4e37-ad2f-68ce4cb32044" />
+
+## Journal entry 2 (12/4) 
+### Initial Research
+Did some research into the logic circuit, specifically on the chip that I'll be using. I knew that I would be using a STM32 chip, but not what the specific model. After looking online I wanted to use the STM32H723VGT6 , but checking different distributors they were all out of stock. So, I decided on getting the same model just with more pinouts, STM32H723ZGT6. 
+
+### Using STM32CUBEMX
+So for the chip itself, you have to decide what each pin does, since each one can perform multiple functions. This is done using to STM32CUBEMX software that allows you to select the function of each pin on the chip and then generate firmware for it so that the chip is configured correctly on your board. I have decided on using 3 CANBUS, which takes 6 pins, 2 SPI, which take 8 pins, and 1 I2C rail, which takes 3 pins, though I could add an interrupt. I might increase the amount of SPI if I add more sensors/peripheral devices. 
+
+### Issues
+Going into it the STM32CubeMX software definitely isn't easy to figure out. I had a hard time getting into the flow of it because of how many different functions each pin could perform and what an optimal pin configuration would be for routing. I sometimes would use pins that I would realize need to be used for another protocol which meant reconfiguring the pins. 
+
+### Interesting thing I learned
+Turns out the STM32 chip names tell you a lot about the chip itself. For example, on my chip, STM32H723ZGT6, The first letter after STM32, so H for me, tells you the general line of the chip; the number after, so for me 7, tells you the amount of cores; the next two numbers, so 23 for me, tells you the subline of the general line; the next letter, so Z for me, tells you the pin count; the next letter , so G for me, tells you the flash memory amount; the next letter, so T for me, tells you the package design; and the last number, so 6 for me, tells you the operating temperature range. That's also why the initial chip I picked, STM32H723VGT6, only differs by one letter from the chip I am using now, STM32H723ZGT6. 
+
+
+![](https://fabricate.hackclub-assets.com/9744bafacfd0feb94a118a3776852c9bee0dae290eaff3698f12d7d7e6364d8e/image-png/image.png)
