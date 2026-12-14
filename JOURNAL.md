@@ -27,3 +27,23 @@ Turns out the STM32 chip names tell you a lot about the chip itself. For example
 
 
 ![](https://fabricate.hackclub-assets.com/9744bafacfd0feb94a118a3776852c9bee0dae290eaff3698f12d7d7e6364d8e/image-png/image.png)
+## Journal entry 3 (12/14) 
+### Logic Circuit
+The logic circuit is very important because it manages all of the sensors and does the low level control to my board. It needs to both interface with the motor drivers which use CAN and with my computer through USB. 
+
+The sensors I will be using are an IMU, current, and voltage sensor. There will also an SD Card writer, which will be used to log data as a backup to the serial communication between my computer and the board. 
+
+### Initial planning
+I spent some time finishing the pinouts on STM32CUBEMX and should be done (t least until I inevitably realize I forgot something). Then it was just wiring on the schematic and figuring out what peripheral chips I should use. The STM32 needs to have some external crystals to act as a clock for the operations which needs to run at 25MHZ, and a bunch of decoupling capacitors and a few bulk caps. 
+
+### Wiring 
+For the most part when I was plotting on STM32CubeMX I tried to make sure to choose pins to group peripherals together to minimize trace length and interference. I had to make sure that all of the protocols I use had to be set in the pinouts and didn't conflict. I decided to make this a separate sheet in a hierarchical structure in KiCad. 
+
+I wired all of the power and ground pins, adding decoupling caps. I also wired up all of the special pins such as the bootloader pin, the external clock pins, and the analog ref voltage pin. I'll finish all the GPIO pins and external sensors such as CANBUS later. 
+
+### Interesting Fact
+STM32 chips are split into different registers, and grouping pins that are internally connected to the same register by function can improve the speed of your program. 
+
+![](https://fabricate.hackclub-assets.com/d99ed0312dd6d8b5f126a1f289c876297980c43eb07e1eebe7aa0d457691e1bc/image-png/image.png)
+
+
