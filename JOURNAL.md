@@ -45,5 +45,6 @@ I wired all of the power and ground pins, adding decoupling caps. I also wired u
 STM32 chips are split into different registers, and grouping pins that are internally connected to the same register by function can improve the speed of your program. 
 
 ![](https://fabricate.hackclub-assets.com/d99ed0312dd6d8b5f126a1f289c876297980c43eb07e1eebe7aa0d457691e1bc/image-png/image.png)
+<img width="257" height="483" alt="image" src="https://github.com/user-attachments/assets/7745f2d7-7450-41db-8e0b-19fbe1308629" />
 
 
