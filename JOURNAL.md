@@ -47,4 +47,24 @@ STM32 chips are split into different registers, and grouping pins that are inter
 ![](https://fabricate.hackclub-assets.com/d99ed0312dd6d8b5f126a1f289c876297980c43eb07e1eebe7aa0d457691e1bc/image-png/image.png)
 <img width="257" height="483" alt="image" src="https://github.com/user-attachments/assets/7745f2d7-7450-41db-8e0b-19fbe1308629" />
 
+## Journal Entry 4 (12/16) 
+### Logic Updates
+Alright, so I don't know if I mentioned it last journal, but I will be using USB 2.0 with a C type connector. I also decided to include a uart header just in case USB doesn't work or some other issue. I had to redo a bit of my power circuit because the current draw was too much for my current system (get it current vs current). I also wanted to be able to power the logic using the USBC wire from my computer, so I added functionality to that. It'll allow me to bench test easier and test code without having to worry about dealing with 48 volts. 
+
+### Wiring and Stuff
+So I added the BMI088 IMU and wired that up to SPI4 on the STM32 chip. The interesting thing about it is that the IMU is technically two chips in one package (Accelerometer and Gyroscope), so it uses two chip select(CS) wires, one for each "chip". This means I'll have to do the CS manually using just regular GPIO output pins. It also has interrupts pins which I wired up to be able to have the IMU poll the MCU. 
+
+For the SD CARD, the STM32H7 chip family (and I think most of their other models too) have built in SDMMC protocol, so I didn't need to get a dedicated chip for that. I am using a Molex connector connected to the SDMMC2 pins. 
+__Interesting Fact__
+I also had to add a USBC 2.0 receptacle. At first I was confused on why there were double the amount of pins on the receptacle compared to the connector, but turns out the doubling up of pins allows for the omnidirectionality of the connector. I did not know that half of the pins on the receptacle are just redundant. I always thought that the pads on both sides were there for double the info ig. 
+
+### Some Considerations
+A really important part of selecting which pins do what on my chip is for easier routing and shorter traces. With such a complex design, and so many pinouts it was really important for me to consider where each peripheral was gonna sit and what pins to use.
+
+I'll probably reorganize my sheets a bit to make it more orderly, and there's a good chance I missed something so I'll have to check.  
+
+![](https://fabricate.hackclub-assets.com/59d239dcd5609b7534460f07593d4f019f94b6ba9765439907a1780c5fefe5b5/image-png/image.png)
+![](https://fabricate.hackclub-assets.com/3a6b8af68d81d556148d4907d9923979bcf752b657b721269aab884de16b264b/image-png/image.png)
+
+
 
