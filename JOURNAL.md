@@ -1,10 +1,12 @@
 ---
-title: "Custom Controller PCB for Robotic Leg"
+Title: "Custom Controller PCB for Robotic Leg"
 github: ""
 description: "Custom 4 layer PCB for the control of my Robotic leg. It will have all necessary sensors and a central MCU chip (STM32 series) integrated into the board. It will be used for the control and operation of my actuators on my 7 DOF robotic leg. It will have an IMU and integrated voltage and current monitoring. "
 created_at: "2026-12-01"
 total_time: "19h 36m"
 ---
+# ABOUT THIS
+This is a journal documenting my process completing this board. Made for HackClub Fabricate. 
 
 # December 1, 2026: Laid out the schematic for the power section of my board
 
